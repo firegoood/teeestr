@@ -1,0 +1,12 @@
+# Pure-JVM production sources verified by tools/verify-logic-core.sh
+# Paths relative to app/src/main/java/
+ir/sectstream/core/model/Identity.kt
+ir/sectstream/core/model/ContentType.kt
+ir/sectstream/core/model/UrlPolicy.kt
+ir/sectstream/core/model/QualityPayload.kt
+ir/sectstream/core/model/RangeSupport.kt
+ir/sectstream/core/model/RetryPolicy.kt
+ir/sectstream/core/model/ScheduleWindow.kt
+ir/sectstream/core/model/WatchProgress.kt
+ir/sectstream/core/common/Redaction.kt
+ir/sectstream/core/common/MiniJson.kt

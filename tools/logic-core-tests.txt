@@ -1,0 +1,8 @@
+# Logic-core test sources. Paths relative to app/src/test/java/
+ir/sectstream/test/TestFramework.kt
+ir/sectstream/test/UrlPolicyTests.kt
+ir/sectstream/test/QualityDecoderTests.kt
+ir/sectstream/test/DownloadEngineTests.kt
+ir/sectstream/test/WatchProgressTests.kt
+ir/sectstream/test/RedactionTests.kt
+ir/sectstream/test/LogicCoreTestSuite.kt
