@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!--
+        Least-privilege permission set.
+        Every permission below is required by a shipped feature; none is speculative.
+    -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+    <!-- Progress, completion and queue-control notifications (F-19). Runtime-requested on 33+
+         at the moment the first notification-dependent download starts, not at first launch. -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <!-- Foreground service for the API 26..33 download path. On 34+ the app uses a
+         user-initiated data transfer job instead - see docs/adr/0002-download-execution.md. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission
+        android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC"
+        android:maxSdkVersion="33" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
+
+    <!-- Keeps a long transfer alive while the screen is off. -->
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+
+    <!-- Deliberately NOT requested:
+         - READ/WRITE_EXTERNAL_STORAGE: destinations use MediaStore or SAF instead.
+         - SCHEDULE_EXACT_ALARM / RECEIVE_BOOT_COMPLETED: WorkManager plus a cold-start
+           reconciliation pass covers reboot recovery without them (ADR 0002). -->
+
+    <application
+        android:name=".SectStreamApplication"
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:enableOnBackInvokedCallback="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:localeConfig="@xml/locales_config"
+        android:networkSecurityConfig="@xml/network_security_config"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.SectStream.Starting"
+        android:usesCleartextTraffic="false"
+        tools:targetApi="35">
+
+        <activity
+            android:name=".MainActivity"
+            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|smallestScreenSize|uiMode|density|layoutDirection"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:resizeableActivity="true"
+            android:supportsPictureInPicture="true"
+            android:theme="@style/Theme.SectStream.Starting"
+            android:windowSoftInputMode="adjustResize">
+
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+
+            <!--
+                Deep links resolve to an internal AnimeId *before* navigating; a raw URL never
+                enters the back stack. An unresolvable link shows an error state.
+            -->
+            <intent-filter android:autoVerify="false">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https" android:host="animeandsubholysect.top" android:pathPrefix="/series/" />
+                <data android:scheme="https" android:host="animeandsubholysect.top" android:pathPrefix="/movies/" />
+            </intent-filter>
+        </activity>
+
+        <!-- MediaSession host for background playback, notification controls and Android Auto
+             style clients. Exported because MediaSession requires it to be discoverable. -->
+        <service
+            android:name=".feature.player.session.PlaybackService"
+            android:exported="true"
+            android:foregroundServiceType="mediaPlayback">
+            <intent-filter>
+                <action android:name="androidx.media3.session.MediaSessionService" />
+            </intent-filter>
+        </service>
+
+        <!-- API 26..33 download execution host. Not exported: started only from in-process code. -->
+        <service
+            android:name=".data.download.service.DownloadForegroundService"
+            android:exported="false"
+            android:foregroundServiceType="dataSync" />
+
+        <!-- API 34+ user-initiated data transfer job host. -->
+        <service
+            android:name=".data.download.job.DownloadTransferJobService"
+            android:exported="false"
+            android:permission="android.permission.BIND_JOB_SERVICE" />
+
+        <!-- Notification action target. Not exported: actions are delivered by PendingIntents
+             created in-process and always carry a stable downloadId or batchId. -->
+        <receiver
+            android:name=".data.download.notification.DownloadActionReceiver"
+            android:exported="false" />
+
+        <!--
+            FileProvider exposes ONLY the app-private downloads directory, so an external player
+            can receive a content:// URI with a temporary read grant. No other path is shared.
+        -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+
+        <!-- WorkManager is initialised through Hilt, so the default initializer is removed. -->
+        <provider
+            android:name="androidx.startup.InitializationProvider"
+            android:authorities="${applicationId}.androidx-startup"
+            android:exported="false"
+            tools:node="merge">
+            <meta-data
+                android:name="androidx.work.WorkManagerInitializer"
+                android:value="androidx.startup"
+                tools:node="remove" />
+        </provider>
+    </application>
+</manifest>

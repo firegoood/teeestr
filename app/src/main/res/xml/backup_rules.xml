@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Backup rules for API 26..30 (full-backup).
+
+    Included:  settings and the metadata database (favorites, history, catalog cache).
+    Excluded:  resolved media URLs, temporary transfer state, segment checkpoints and caches.
+
+    Rationale: a resolved media URL is a temporary, possibly signed secret. Restoring one onto a
+    different device would replay a credential-bearing URL, so download rows carrying transient
+    transport state are never backed up. See docs/PRIVACY.md.
+-->
+<full-backup-content>
+    <include domain="database" path="sectstream.db" />
+    <include domain="database" path="sectstream.db-wal" />
+    <include domain="database" path="sectstream.db-shm" />
+    <include domain="sharedpref" path="." />
+    <include domain="file" path="datastore/" />
+
+    <exclude domain="file" path="downloads/" />
+    <exclude domain="file" path="temp/" />
+    <exclude domain="file" path="segments/" />
+    <exclude domain="external" path="." />
+    <exclude domain="cache" path="." />
+    <exclude domain="external_cache" path="." />
+</full-backup-content>

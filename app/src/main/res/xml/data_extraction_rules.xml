@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Backup and device-transfer rules for API 31+.
+
+    Cloud backup and device-to-device transfer are treated the same way: user-authored data
+    (favorites, watch history, settings) is portable; anything that carries a temporary media URL,
+    a partial transfer or a cache is not.
+-->
+<data-extraction-rules>
+    <cloud-backup>
+        <include domain="database" path="sectstream.db" />
+        <include domain="file" path="datastore/" />
+
+        <exclude domain="file" path="downloads/" />
+        <exclude domain="file" path="temp/" />
+        <exclude domain="file" path="segments/" />
+        <exclude domain="cache" path="." />
+        <exclude domain="external_cache" path="." />
+        <exclude domain="external" path="." />
+    </cloud-backup>
+
+    <device-transfer>
+        <include domain="database" path="sectstream.db" />
+        <include domain="file" path="datastore/" />
+
+        <exclude domain="file" path="downloads/" />
+        <exclude domain="file" path="temp/" />
+        <exclude domain="file" path="segments/" />
+        <exclude domain="cache" path="." />
+        <exclude domain="external_cache" path="." />
+        <exclude domain="external" path="." />
+    </device-transfer>
+</data-extraction-rules>

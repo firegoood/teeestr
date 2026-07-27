@@ -25,6 +25,16 @@ public fun main() {
             playbackRulesTests,
             autoPlayTests,
             redactionTests,
+            textNormalizerTests,
+            downloadStateTests,
+            urlBuilderTests,
+            catalogFiltersTests,
+            srcsetTests,
+            ratingExtractionTests,
+            genreTaxonomyTests,
+            modeDerivationTests,
+            numberDerivationTests,
+            authGateTests,
         ),
     )
     exitProcess(status)

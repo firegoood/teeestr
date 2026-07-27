@@ -1,0 +1,184 @@
+#
+# Detekt configuration for Sect Stream.
+#
+# No baseline file exists and none may be created (non-negotiable rule 16). Findings are fixed.
+#
+build:
+  maxIssues: 0
+  excludeCorrectable: false
+
+config:
+  validation: true
+  warningsAsErrors: false
+
+processors:
+  active: true
+
+console-reports:
+  active: true
+
+comments:
+  active: true
+  UndocumentedPublicClass:
+    active: false
+  UndocumentedPublicFunction:
+    active: false
+  UndocumentedPublicProperty:
+    active: false
+
+complexity:
+  active: true
+  LongMethod:
+    active: true
+    threshold: 80
+    # Composable functions are declarative trees; splitting purely to satisfy a line count makes
+    # them harder to read, so they are measured by nesting and cyclomatic complexity instead.
+    ignoreAnnotated: ['Composable']
+  LongParameterList:
+    active: true
+    functionThreshold: 8
+    constructorThreshold: 12
+    ignoreAnnotated: ['Composable', 'Inject']
+  TooManyFunctions:
+    active: true
+    thresholdInFiles: 40
+    thresholdInClasses: 30
+    thresholdInInterfaces: 30
+    ignoreAnnotatedFunctions: ['Composable']
+  CyclomaticComplexMethod:
+    active: true
+    threshold: 18
+  NestedBlockDepth:
+    active: true
+    threshold: 5
+  LargeClass:
+    active: true
+    threshold: 700
+
+coroutines:
+  active: true
+  GlobalCoroutineUsage:
+    active: true
+  SuspendFunWithFlowReturnType:
+    active: true
+  InjectDispatcher:
+    active: true
+
+empty-blocks:
+  active: true
+
+exceptions:
+  active: true
+  TooGenericExceptionCaught:
+    active: true
+    # Download and parser boundaries must convert *any* failure into a typed error state rather
+    # than crashing; those sites are annotated and reviewed.
+    allowedExceptionNameRegex: '_|(ignore|expected).*'
+  SwallowedException:
+    active: true
+  ThrowingExceptionsWithoutMessageOrCause:
+    active: true
+  PrintStackTrace:
+    active: true
+
+naming:
+  active: true
+  FunctionNaming:
+    active: true
+    functionPattern: '[a-z][a-zA-Z0-9]*'
+    ignoreAnnotated: ['Composable']
+  TopLevelPropertyNaming:
+    active: true
+    constantPattern: '[A-Z][_A-Z0-9]*'
+  MatchingDeclarationName:
+    active: false
+
+performance:
+  active: true
+  SpreadOperator:
+    active: false
+  ArrayPrimitive:
+    active: true
+  ForEachOnRange:
+    active: true
+
+potential-bugs:
+  active: true
+  UnsafeCallOnNullableType:
+    active: true
+  UnsafeCast:
+    active: true
+  LateinitUsage:
+    active: true
+    ignoreOnClassesPattern: '.*Test.*'
+  ImplicitDefaultLocale:
+    active: true
+  # Persian-first app: locale-sensitive case conversion must be explicit.
+  IgnoredReturnValue:
+    active: true
+  MissingPackageDeclaration:
+    active: true
+
+style:
+  active: true
+  MagicNumber:
+    active: true
+    ignoreNumbers: ['-1', '0', '1', '2']
+    ignoreHashCodeFunction: true
+    ignoreEnums: true
+    ignoreAnnotated: ['Composable', 'Preview']
+    ignorePropertyDeclaration: true
+    ignoreCompanionObjectPropertyDeclaration: true
+  MaxLineLength:
+    active: true
+    maxLineLength: 120
+    excludeCommentStatements: false
+  ReturnCount:
+    active: true
+    max: 6
+    excludeGuardClauses: true
+  ThrowsCount:
+    active: true
+    max: 4
+  UnusedPrivateMember:
+    active: true
+  ForbiddenComment:
+    active: true
+    # Rule 17: no TODOs, stubs or placeholder features in the delivery.
+    comments:
+      - reason: 'Unfinished work must not ship. Complete it or open a tracked issue.'
+        value: 'TODO:'
+      - reason: 'Unfinished work must not ship.'
+        value: 'FIXME:'
+      - reason: 'Unfinished work must not ship.'
+        value: 'STOPSHIP'
+      - reason: 'Placeholder implementations are forbidden in the final delivery.'
+        value: 'PLACEHOLDER'
+  ForbiddenMethodCall:
+    active: true
+    methods:
+      - reason: 'Use the injected Clock so time-dependent logic stays testable.'
+        value: 'java.lang.System.currentTimeMillis'
+      - reason: 'Use structured logging with redaction; never print secrets.'
+        value: 'kotlin.io.println'
+      - reason: 'Use the injected Clock.'
+        value: 'java.lang.System.nanoTime'
+  ForbiddenImport:
+    active: true
+    imports:
+      - reason: 'SharedPreferences is forbidden; use DataStore.'
+        value: 'android.content.SharedPreferences'
+      - reason: 'Use the injected AppDispatchers instead of hard-coding Dispatchers.'
+        value: 'kotlinx.coroutines.GlobalScope'
+  UnnecessaryAbstractClass:
+    active: true
+  UseCheckOrError:
+    active: true
+  UseRequire:
+    active: true
+  MandatoryBracesLoops:
+    active: true
+  ExplicitItLambdaParameter:
+    active: true
+  RedundantVisibilityModifierRule:
+    active: false

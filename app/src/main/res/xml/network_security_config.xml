@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Minimal network security configuration.
+
+    Cleartext is disabled globally. There is currently NO scoped cleartext exception: every host
+    the app talks to is reachable over HTTPS. If one is ever required it must be added here for a
+    single named host and documented in docs/PRIVACY.md, never enabled application-wide.
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+
+    <!--
+        Debug builds additionally trust user-installed CAs so a developer can inspect traffic with
+        a local proxy. This applies to the debug build type only and never ships in release.
+    -->
+    <debug-overrides>
+        <trust-anchors>
+            <certificates src="system" />
+            <certificates src="user" />
+        </trust-anchors>
+    </debug-overrides>
+</network-security-config>

@@ -5,4 +5,8 @@ ir/sectstream/test/QualityDecoderTests.kt
 ir/sectstream/test/DownloadEngineTests.kt
 ir/sectstream/test/WatchProgressTests.kt
 ir/sectstream/test/RedactionTests.kt
+ir/sectstream/test/TextNormalizerTests.kt
+ir/sectstream/test/DownloadStateTests.kt
+ir/sectstream/test/UrlBuilderTests.kt
+ir/sectstream/test/ExtractorTests.kt
 ir/sectstream/test/LogicCoreTestSuite.kt

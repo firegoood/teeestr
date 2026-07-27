@@ -10,3 +10,8 @@ ir/sectstream/core/model/ScheduleWindow.kt
 ir/sectstream/core/model/WatchProgress.kt
 ir/sectstream/core/common/Redaction.kt
 ir/sectstream/core/common/MiniJson.kt
+ir/sectstream/core/model/TextNormalizer.kt
+ir/sectstream/core/model/DownloadState.kt
+ir/sectstream/data/source/holysect/ParserContract.kt
+ir/sectstream/data/source/holysect/HolySectUrlBuilder.kt
+ir/sectstream/data/source/holysect/HolySectExtractors.kt

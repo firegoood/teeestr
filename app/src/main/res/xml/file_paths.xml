@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    FileProvider scope.
+
+    Only the app-private downloads directory is exposed, and only so a user-chosen external
+    player can be handed a content:// URI with a temporary read grant (F-33). No cache, no
+    database, no root path is shared.
+-->
+<paths>
+    <files-path
+        name="internal_downloads"
+        path="downloads/" />
+</paths>
