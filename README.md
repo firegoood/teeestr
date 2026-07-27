@@ -86,6 +86,13 @@ Release signing loads **only** from injected material — `keystore.properties` 
 `SECTSTREAM_*` environment variables. The build logs `SIGNED` or `UNSIGNED` explicitly at
 configuration time so an unsigned artifact can never be mistaken for a signed one.
 
+## Continuous integration
+
+The full pipeline lives in [`ci/github-actions-ci.yml`](ci/github-actions-ci.yml). It is parked
+there rather than under `.github/workflows/` because the automation account that produced this
+branch lacks the GitHub `workflows` permission; [`ci/README.md`](ci/README.md) explains how to
+activate it in one command.
+
 ## Documentation
 
 | Document | Contents |

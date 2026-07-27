@@ -99,6 +99,11 @@ Both survived review and died to an executed test.
 - Screenshot: compact / medium / expanded.
 - Macrobenchmark: cold + warm startup, catalog scroll, details open, active-download screen.
 
+## CI
+
+See [`ci/README.md`](../ci/README.md). The `logic-core` job needs no Android SDK and therefore
+runs on any runner; the remaining jobs cover the Gradle gates.
+
 ## Fixtures
 
 `app/src/test/resources/fixtures/` — each file labelled **CAPTURED** or **SYNTHETIC** in its
