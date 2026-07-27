@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Macrobenchmark needs to query the target app's package. -->
+    <queries>
+        <package android:name="ir.sectstream" />
+    </queries>
+</manifest>

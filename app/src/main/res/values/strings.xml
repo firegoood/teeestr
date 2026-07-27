@@ -1,0 +1,288 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Default (Persian) strings. Persian is the primary language of this app; values-en holds the
+    English translation. Every user-facing string lives in resources - none is hard-coded.
+-->
+<resources>
+    <string name="app_name">فرقه استریم</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">خانه</string>
+    <string name="nav_explore">کاوش</string>
+    <string name="nav_downloads">دانلودها</string>
+    <string name="nav_library">کتابخانه</string>
+    <string name="nav_settings">تنظیمات</string>
+    <string name="nav_back">بازگشت</string>
+
+    <!-- Home -->
+    <string name="home_continue_watching">ادامه تماشا</string>
+    <string name="home_recently_updated">به‌تازگی به‌روز شده</string>
+    <string name="home_newest">جدیدترین‌ها</string>
+    <string name="home_see_all">مشاهده همه</string>
+    <string name="home_refresh">به‌روزرسانی</string>
+
+    <!-- Search -->
+    <string name="search_hint">جستجوی انیمه و دونگهوا…</string>
+    <string name="search_clear">پاک کردن جستجو</string>
+    <string name="search_history">جستجوهای اخیر</string>
+    <string name="search_history_clear">پاک کردن تاریخچه</string>
+    <string name="search_initial">برای شروع، نام یک انیمه را بنویسید</string>
+    <string name="search_empty">نتیجه‌ای برای «%1$s» یافت نشد</string>
+    <string name="search_empty_hint">می‌توانید نام فارسی اثر را نیز امتحان کنید</string>
+
+    <!-- States -->
+    <string name="state_loading">در حال بارگذاری…</string>
+    <string name="state_retry">تلاش دوباره</string>
+    <string name="state_empty">چیزی برای نمایش نیست</string>
+    <string name="state_offline_banner">آفلاین — نمایش داده‌های ذخیره‌شده</string>
+    <string name="state_stale_banner">به‌روزرسانی ناموفق بود — داده‌های ذخیره‌شده نمایش داده می‌شود</string>
+    <string name="state_last_updated">آخرین به‌روزرسانی: %1$s</string>
+
+    <!-- Errors -->
+    <string name="error_offline">اتصال اینترنت برقرار نیست</string>
+    <string name="error_timeout">پاسخی از سرور دریافت نشد</string>
+    <string name="error_network">خطای شبکه</string>
+    <string name="error_rate_limited">درخواست‌ها بیش از حد مجاز است، کمی بعد تلاش کنید</string>
+    <string name="error_not_found">محتوا یافت نشد</string>
+    <string name="error_parse">ساختار صفحه منبع تغییر کرده است</string>
+    <string name="error_server">خطای سرور (%1$d)</string>
+    <string name="error_unknown">خطای نامشخص</string>
+
+    <!-- Authorization gate: the real, observed limitation of this source -->
+    <string name="auth_required_title">برای پخش و دانلود باید وارد حساب شوید</string>
+    <string name="auth_required_body">این بخش از سایت منبع نیازمند ورود به حساب کاربری است. برنامه هرگز این محدودیت را دور نمی‌زند. برای استفاده، در سایت منبع وارد شوید.</string>
+    <string name="auth_required_open_signin">باز کردن صفحه ورود</string>
+    <string name="auth_required_short">نیازمند ورود</string>
+
+    <!-- Details -->
+    <string name="details_play">پخش</string>
+    <string name="details_resume">ادامه از %1$s</string>
+    <string name="details_favorite_add">افزودن به علاقه‌مندی‌ها</string>
+    <string name="details_favorite_remove">حذف از علاقه‌مندی‌ها</string>
+    <string name="details_synopsis">خلاصه داستان</string>
+    <string name="details_show_more">بیشتر</string>
+    <string name="details_show_less">کمتر</string>
+    <string name="details_genres">ژانرها</string>
+    <string name="details_rating">امتیاز</string>
+    <string name="details_unknown">نامشخص</string>
+    <string name="details_seasons">فصل‌ها</string>
+    <string name="details_season_number">فصل %1$d</string>
+    <string name="details_episode_number">قسمت %1$d</string>
+    <string name="details_download_season">دانلود کل فصل</string>
+    <string name="details_export_links">استخراج لینک‌ها</string>
+    <string name="details_notify_new_episodes">اطلاع‌رسانی قسمت جدید</string>
+
+    <!-- Quality -->
+    <string name="quality_select">انتخاب کیفیت</string>
+    <string name="quality_auto">خودکار</string>
+    <string name="quality_unknown">نامشخص</string>
+    <string name="quality_none_available">هیچ کیفیتی در دسترس نیست</string>
+
+    <!-- Export links -->
+    <string name="export_title">استخراج لینک‌های فصل</string>
+    <string name="export_filter_all">همه</string>
+    <string name="export_copy">کپی</string>
+    <string name="export_share">اشتراک‌گذاری</string>
+    <string name="export_expiry_warning">هشدار: این لینک‌ها موقت هستند و پس از مدتی از کار می‌افتند. آن‌ها را در جای عمومی منتشر نکنید.</string>
+    <string name="export_copied">لینک‌ها کپی شد</string>
+
+    <!-- Downloads -->
+    <string name="downloads_active_tab">فعال و صف</string>
+    <string name="downloads_completed_tab">تکمیل‌شده</string>
+    <string name="downloads_empty_active">دانلود فعالی وجود ندارد</string>
+    <string name="downloads_empty_completed">هنوز دانلودی تکمیل نشده است</string>
+    <string name="downloads_pause">توقف</string>
+    <string name="downloads_resume">ادامه</string>
+    <string name="downloads_cancel">لغو</string>
+    <string name="downloads_retry">تلاش دوباره</string>
+    <string name="downloads_delete">حذف</string>
+    <string name="downloads_play">پخش</string>
+    <string name="downloads_share">اشتراک‌گذاری</string>
+    <string name="downloads_move_up">انتقال به بالا</string>
+    <string name="downloads_move_down">انتقال به پایین</string>
+    <string name="downloads_free_space">%1$s فضای آزاد</string>
+    <string name="downloads_speed">%1$s بر ثانیه</string>
+    <string name="downloads_eta">%1$s باقی‌مانده</string>
+    <string name="downloads_progress">%1$s از %2$s</string>
+    <string name="downloads_episode_count">%1$d قسمت</string>
+    <string name="downloads_expand_group">باز کردن %1$s</string>
+    <string name="downloads_collapse_group">بستن %1$s</string>
+    <string name="downloads_delete_confirm_title">حذف فایل دانلودشده؟</string>
+    <string name="downloads_delete_confirm_body">فایل «%1$s» برای همیشه حذف می‌شود.</string>
+    <string name="downloads_deleted_undo">حذف شد</string>
+    <string name="downloads_undo">بازگردانی</string>
+    <string name="downloads_import_repair">درون‌ریزی و بازیابی</string>
+    <string name="downloads_batch_summary">%1$d موفق، %2$d ناموفق، %3$d رد شده</string>
+
+    <!-- Download statuses (never colour-only: always paired with text) -->
+    <string name="status_queued">در صف</string>
+    <string name="status_resolving">در حال آماده‌سازی</string>
+    <string name="status_waiting_constraints">در انتظار شرایط</string>
+    <string name="status_downloading">در حال دانلود</string>
+    <string name="status_paused">متوقف</string>
+    <string name="status_verifying">در حال بررسی</string>
+    <string name="status_completed">تکمیل شد</string>
+    <string name="status_failed">ناموفق</string>
+    <string name="status_canceled">لغو شد</string>
+
+    <!-- Constraint explanations -->
+    <string name="constraint_outside_schedule">خارج از بازه زمان‌بندی</string>
+    <string name="constraint_metered">در انتظار وای‌فای</string>
+    <string name="constraint_not_charging">در انتظار اتصال شارژر</string>
+    <string name="constraint_low_battery">باتری کم است</string>
+    <string name="constraint_storage">فضای ذخیره‌سازی کافی نیست</string>
+
+    <!-- Downloader choice -->
+    <string name="downloader_ask">هر بار بپرس</string>
+    <string name="downloader_internal">دانلودر داخلی</string>
+    <string name="downloader_external">دانلودر خارجی</string>
+    <string name="downloader_choose_title">دانلود با کدام برنامه؟</string>
+
+    <!-- Player -->
+    <string name="player_play">پخش</string>
+    <string name="player_pause">مکث</string>
+    <string name="player_replay">پخش دوباره</string>
+    <string name="player_next_episode">قسمت بعد</string>
+    <string name="player_previous_episode">قسمت قبل</string>
+    <string name="player_autoplay_countdown">پخش قسمت بعد تا %1$d ثانیه دیگر</string>
+    <string name="player_autoplay_cancel">لغو</string>
+    <string name="player_speed">سرعت پخش</string>
+    <string name="player_aspect_ratio">نسبت تصویر</string>
+    <string name="player_subtitles">زیرنویس</string>
+    <string name="player_audio_track">صدا</string>
+    <string name="player_lock">قفل کنترل‌ها</string>
+    <string name="player_unlock">باز کردن قفل</string>
+    <string name="player_pip">تصویر در تصویر</string>
+    <string name="player_external">پخش با برنامه دیگر</string>
+    <string name="player_volume">بلندی صدا</string>
+    <string name="player_brightness">روشنایی</string>
+    <string name="player_seek_forward">۱۰ ثانیه جلو</string>
+    <string name="player_seek_backward">۱۰ ثانیه عقب</string>
+    <string name="player_error_network">خطای شبکه هنگام پخش</string>
+    <string name="player_error_expired">لینک پخش منقضی شده است</string>
+    <string name="player_error_decoder">این دستگاه از رمزگشایی این ویدیو پشتیبانی نمی‌کند</string>
+    <string name="player_error_format">قالب ویدیو پشتیبانی نمی‌شود</string>
+    <string name="player_error_storage">خطای خواندن فایل</string>
+    <string name="player_action_refresh_link">تازه‌سازی لینک</string>
+    <string name="player_action_change_quality">تغییر کیفیت</string>
+
+    <!-- Library -->
+    <string name="library_favorites">علاقه‌مندی‌ها</string>
+    <string name="library_history">تاریخچه</string>
+    <string name="library_empty_favorites">هنوز اثری را نشان نکرده‌اید</string>
+    <string name="library_empty_history">تاریخچه‌ای وجود ندارد</string>
+    <string name="library_clear_history">پاک کردن تاریخچه</string>
+
+    <!-- Explore filters -->
+    <string name="filter_title">فیلترها</string>
+    <string name="filter_type">نوع</string>
+    <string name="filter_type_all">همه</string>
+    <string name="filter_type_series">سریال</string>
+    <string name="filter_type_movies">فیلم</string>
+    <string name="filter_genre">ژانر</string>
+    <string name="filter_country">کشور</string>
+    <string name="filter_category">دسته‌بندی</string>
+    <string name="filter_dub">دوبله فارسی</string>
+    <string name="filter_sub">زیرنویس فارسی</string>
+    <string name="filter_playable">پخش آنلاین</string>
+    <string name="filter_order">مرتب‌سازی</string>
+    <string name="filter_order_updated">به‌روزرسانی</string>
+    <string name="filter_order_newest">جدیدترین</string>
+    <string name="filter_apply">اعمال</string>
+    <string name="filter_reset">بازنشانی</string>
+    <string name="filter_active_count">%1$d فیلتر فعال</string>
+
+    <!-- Settings -->
+    <string name="settings_title">تنظیمات</string>
+    <string name="settings_playback">پخش</string>
+    <string name="settings_default_quality">کیفیت پیش‌فرض</string>
+    <string name="settings_autoplay">پخش خودکار قسمت بعد</string>
+    <string name="settings_resume">ادامه از محل قطع</string>
+    <string name="settings_playback_speed">سرعت پیش‌فرض</string>
+    <string name="settings_subtitle_size">اندازه زیرنویس</string>
+    <string name="settings_subtitle_style">سبک زیرنویس</string>
+    <string name="settings_system_captions">پیروی از تنظیمات زیرنویس سیستم</string>
+
+    <string name="settings_downloads">دانلود</string>
+    <string name="settings_default_downloader">دانلودر پیش‌فرض</string>
+    <string name="settings_max_concurrent">حداکثر دانلود هم‌زمان</string>
+    <string name="settings_segments">تعداد بخش‌های دانلود</string>
+    <string name="settings_destination">محل ذخیره</string>
+    <string name="settings_destination_app">حافظه برنامه</string>
+    <string name="settings_destination_mediastore">پوشه دانلود دستگاه</string>
+    <string name="settings_destination_saf">پوشه انتخابی</string>
+    <string name="settings_choose_folder">انتخاب پوشه</string>
+    <string name="settings_schedule">زمان‌بندی دانلود</string>
+    <string name="settings_schedule_start">شروع</string>
+    <string name="settings_schedule_end">پایان</string>
+    <string name="settings_schedule_overnight">این بازه از نیمه‌شب عبور می‌کند</string>
+    <string name="settings_wifi_only">فقط وای‌فای</string>
+    <string name="settings_charging_only">فقط هنگام شارژ</string>
+    <string name="settings_pause_low_battery">توقف در باتری کم</string>
+    <string name="settings_min_free_space">حداقل فضای آزاد</string>
+
+    <string name="settings_appearance">ظاهر</string>
+    <string name="settings_theme">پوسته</string>
+    <string name="settings_theme_brand">تیره برند</string>
+    <string name="settings_theme_system">پیروی از سیستم</string>
+    <string name="settings_dynamic_color">رنگ پویا</string>
+    <string name="settings_reduced_motion">کاهش انیمیشن</string>
+    <string name="settings_reduced_motion_system">پیروی از سیستم</string>
+    <string name="settings_reduced_motion_always">همیشه</string>
+    <string name="settings_reduced_motion_never">هرگز</string>
+    <string name="settings_language">زبان</string>
+
+    <string name="settings_notifications">اعلان‌ها</string>
+    <string name="settings_new_episode_notifications">اطلاع از قسمت‌های جدید علاقه‌مندی‌ها</string>
+
+    <string name="settings_maintenance">نگهداری</string>
+    <string name="settings_clear_cache">پاک کردن حافظه پنهان</string>
+    <string name="settings_cache_size">اندازه فعلی: %1$s</string>
+    <string name="settings_cache_cleared">پاک شد: از %1$s به %2$s</string>
+    <string name="settings_cache_note">پایگاه داده و فایل‌های دانلودشده حذف نمی‌شوند.</string>
+    <string name="settings_diagnostics">اطلاعات عیب‌یابی</string>
+    <string name="settings_about">درباره برنامه</string>
+
+    <!-- About -->
+    <string name="about_version">نسخه %1$s (%2$d)</string>
+    <string name="about_parser_version">نسخه تحلیلگر: %1$d</string>
+    <string name="about_source">منبع: %1$s</string>
+    <string name="about_legal">این برنامه تنها به محتوایی دسترسی می‌دهد که کاربر مجاز به مشاهده آن است و هیچ محدودیت دسترسی را دور نمی‌زند.</string>
+
+    <!-- Diagnostics -->
+    <string name="diagnostics_title">اطلاعات عیب‌یابی</string>
+    <string name="diagnostics_share">اشتراک‌گذاری</string>
+    <string name="diagnostics_note">این گزارش شامل هیچ لینک، توکن یا اطلاعات حساسی نیست.</string>
+    <string name="diagnostics_last_refresh">آخرین به‌روزرسانی موفق</string>
+    <string name="diagnostics_storage_permission">وضعیت دسترسی ذخیره‌سازی</string>
+
+    <!-- Notifications -->
+    <string name="notification_channel_downloads">دانلودها</string>
+    <string name="notification_channel_downloads_desc">پیشرفت و وضعیت دانلودها</string>
+    <string name="notification_channel_episodes">قسمت‌های جدید</string>
+    <string name="notification_channel_episodes_desc">اطلاع از قسمت جدید آثار نشان‌شده</string>
+    <string name="notification_downloading">در حال دانلود %1$d مورد</string>
+    <string name="notification_permission_rationale">برای نمایش پیشرفت دانلود، اجازه ارسال اعلان لازم است.</string>
+    <string name="notification_permission_grant">اجازه می‌دهم</string>
+    <string name="notification_permission_deny">حالا نه</string>
+
+    <!-- Import and repair -->
+    <string name="import_title">درون‌ریزی و بازیابی</string>
+    <string name="import_body">اگر برنامه را دوباره نصب کرده‌اید، دسترسی به پوشه دانلود از بین رفته است. اندروید اجازه بازیابی خودکار این دسترسی را نمی‌دهد؛ لطفاً پوشه را دوباره انتخاب کنید.</string>
+    <string name="import_choose_folder">انتخاب پوشه</string>
+    <string name="import_scanning">در حال بررسی…</string>
+    <string name="import_result">%1$d مورد بازیابی شد</string>
+
+    <!-- Accessibility -->
+    <string name="cd_poster">پوستر %1$s</string>
+    <string name="cd_progress_percent">%1$d درصد</string>
+    <string name="cd_watched">تماشا شده</string>
+    <string name="cd_downloaded">دانلود شده</string>
+    <string name="cd_more_options">گزینه‌های بیشتر</string>
+
+    <!-- Units -->
+    <string name="unit_bytes">%1$d بایت</string>
+    <string name="unit_kb">%1$s کیلوبایت</string>
+    <string name="unit_mb">%1$s مگابایت</string>
+    <string name="unit_gb">%1$s گیگابایت</string>
+</resources>

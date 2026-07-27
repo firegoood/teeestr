@@ -121,6 +121,13 @@ echo "-- compiling ${#ABS_SRC[@]} sources --"
 echo "OK: compiled -> ${BUILD_DIR}/logic-core.jar"
 echo
 
+# --- source consistency guards ----------------------------------------------
+# These invariants span files that cannot import each other (one half must stay
+# dependency-free). The guard makes the "kept in sync" claims executable.
+echo "-- source consistency --"
+python3 "${REPO_ROOT}/tools/check-source-consistency.py" || exit 1
+echo
+
 # --- run --------------------------------------------------------------------
 echo "-- running tests --"
 set +e

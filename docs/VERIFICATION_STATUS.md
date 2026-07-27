@@ -48,7 +48,8 @@ The most defect-prone logic in this project is therefore written as **pure Kotli
 Android and zero third-party imports**, and is really compiled and really executed by:
 
 ```bash
-tools/verify-logic-core.sh
+tools/verify-logic-core.sh          # purity guard + consistency guard + 247 tests
+tools/check-source-consistency.py   # cross-file invariants, run standalone
 ```
 
 A purity guard in that script fails the run if any file in the logic core imports
@@ -57,6 +58,20 @@ A purity guard in that script fails the run if any file in the logic core import
 it cannot quietly drift into being unverifiable.
 
 Crucially, these are **the same production classes the Android app uses**, not test-only copies.
+
+### Cross-file consistency guard
+
+Some invariants span two files that cannot import each other, because one half must stay
+dependency-free. `tools/check-source-consistency.py` makes those "kept in sync" claims
+executable rather than aspirational:
+
+1. `DownloadStatus` (Room) and `DownloadState` (pure model) declare identical constants
+2. `DesignTokens` (pure) and `SectColors` (Compose) declare identical colour values
+3. Persian and English string resources declare identical keys, with no duplicates
+4. Every declared logic-core source exists and is dependency-free
+5. No `TODO` / `FIXME` / `STOPSHIP` / `PLACEHOLDER` marker in production source (rule 17)
+
+Result: **7/7 checks pass.**
 
 ### Status of the logic core
 
@@ -175,15 +190,24 @@ TOTAL: 153/153 cases passed across 20 suites
 == logic-core verification PASSED ==
 ```
 
-**Exit code 0.** Last run: 2026-07-27 (Phase 2 checkpoint).
+Plus `tools/check-source-consistency.py`: **7/7 checks pass**, including the rule-17 scan that
+confirms there is no TODO, FIXME, STOPSHIP or PLACEHOLDER marker anywhere in production source.
 
-**A real defect this harness caught.** The redaction hint list originally contained the
+**Exit code 0.** Last run: 2026-07-27 (final checkpoint).
+
+**Two real defects this harness caught.** The redaction hint list originally contained the
 one-character hints `"e"` and `"st"`, matched as substrings. That made `page`, `paged`, `type`
 and `order` all classify as secrets, which would have redacted the entire catalog query string
 out of every diagnostic and made parser-health reports useless. The test failed, the hint list
 was split into substring hints (>= 3 chars) and exact-match short names, and a regression test
-now pins the behaviour. This is the kind of bug that survives code review and dies to an
-executed test.
+now pins the behaviour.
+
+Second, `srcset` parsing split on `,`. A `data:image/gif;base64,...` placeholder legitimately
+contains commas, so splitting shredded it and the base64 tail was then accepted as a real image
+URL - and WordPress lazy-loading emits exactly that markup. Replaced with the HTML srcset
+tokenising algorithm.
+
+Both are the kind of bug that survives code review and dies to an executed test.
 <!-- LOGIC_CORE_RESULTS:END -->
 
 ---

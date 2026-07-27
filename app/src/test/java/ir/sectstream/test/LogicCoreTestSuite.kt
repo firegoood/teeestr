@@ -35,6 +35,7 @@ public fun main() {
             modeDerivationTests,
             numberDerivationTests,
             authGateTests,
+            contrastTests,
         ),
     )
     exitProcess(status)

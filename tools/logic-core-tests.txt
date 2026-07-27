@@ -9,4 +9,5 @@ ir/sectstream/test/TextNormalizerTests.kt
 ir/sectstream/test/DownloadStateTests.kt
 ir/sectstream/test/UrlBuilderTests.kt
 ir/sectstream/test/ExtractorTests.kt
+ir/sectstream/test/ContrastTests.kt
 ir/sectstream/test/LogicCoreTestSuite.kt
